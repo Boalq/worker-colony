@@ -5,8 +5,10 @@ pipeline {
     stages {
         stage('build') {
             steps {
+                checkout scm
                 sh 'go version'
+                sh 'go test -v ./...'
             }
         }
     }
-}
+}3
