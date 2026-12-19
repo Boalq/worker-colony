@@ -1,4 +1,3 @@
-/*Jenkinsfile (Declarative Pipeline) */
 /* Requires the Docker Pipeline plugin */
 pipeline {
     agent { docker { 
@@ -8,11 +7,39 @@ pipeline {
     }
 
     stages {
-        stage('build') {
+        stage('Check Go Installation') {
             steps {
                 sh 'go version'
-                sh 'go test -v ./...'
             }
+        }
+        stage('Build') {
+            steps {
+                sh 'go build ./...'
+            }
+        }
+        stage('Vet') {
+            steps {
+                sh 'go vet ./...'
+            }
+        }
+        stage('Test Code') {
+            steps {
+                sh 'go test -v -race ./...'
+            }
+        }
+    }
+    post {
+        always {
+            echo 'Pipeline Finished'
+        }
+        success {
+            echo 'Success'
+        }
+        failure {
+            echo 'Failed'
+        }
+        changed {
+            echo 'The pipeline had been changed.'
         }
     }
 }
