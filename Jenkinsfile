@@ -1,7 +1,7 @@
 /* Requires the Docker Pipeline plugin */
 pipeline {
     agent { docker { 
-            image 'golang:1.27.5-alpine3.25' 
+            image 'golang:1.27-bookworm' 
             args '-e HOME=/tmp'
         } 
     }
@@ -24,7 +24,6 @@ pipeline {
         }
         stage('Test Code') {
             steps {
-                sh 'go env CGO_ENABLED'
                 sh 'go test -v -race ./...'
             }
         }
