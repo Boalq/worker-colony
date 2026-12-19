@@ -2,7 +2,7 @@
 pipeline {
     agent { docker { 
             image 'golang:1.27.5-alpine3.25' 
-            args '-e HOME=/tmp'
+            args '-e HOME=/tmp -e CGO_ENABLED=1'
         } 
     }
 
