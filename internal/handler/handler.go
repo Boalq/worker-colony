@@ -11,6 +11,8 @@ import (
 
 	memorystorage "github.com/Boalq/worker-colony/internal/memory-storage"
 	"github.com/Boalq/worker-colony/internal/task"
+	"github.com/prometheus/client_golang/prometheus"
+	"github.com/prometheus/client_golang/prometheus/promauto"
 )
 
 // TaskHandler struct that has
@@ -21,14 +23,20 @@ type TaskHandler struct {
 	storage *memorystorage.InMemoryStorage
 	queue   chan task.Task
 	counter atomic.Int64
+	metric  metrics
 }
 
-// "Constructor" for a new Task Handler 
-func NewTaskHandler() *TaskHandler {
+type metrics struct {
+	pingCounter prometheus.Counter
+}
+
+// "Constructor" for a new Task Handler
+func NewTaskHandler(reg prometheus.Registerer) *TaskHandler {
 	return &TaskHandler{
 		storage: memorystorage.NewInMemoryStorage(),
 		queue:   make(chan task.Task, 3),
 		counter: atomic.Int64{},
+		metric: *newMetrics(reg),
 	}
 }
 
@@ -69,6 +77,7 @@ func (h *TaskHandler) StartWorker(WorkerID int) {
 			continue
 		}
 
+		h.metric.pingCounter.Inc()
 		fmt.Printf("Worker %d working on task %d\n", WorkerID, tsk.ID)
 
 		time.Sleep(1 * time.Second)
@@ -97,4 +106,15 @@ func (h *TaskHandler) GetTask(w http.ResponseWriter, r *http.Request) {
 
 	w.Header().Set("Content-Type", "application/json")
 	json.NewEncoder(w).Encode(t)
+}
+
+func newMetrics(reg prometheus.Registerer) *metrics {
+	m := &metrics{
+		pingCounter: promauto.With(reg).NewCounter(
+			prometheus.CounterOpts{
+				Name: "ping_request_count",
+				Help: "Number of requests handled.",
+			}),
+	}
+	return m
 }
