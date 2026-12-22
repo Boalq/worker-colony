@@ -27,7 +27,7 @@ type TaskHandler struct {
 }
 
 type metrics struct {
-	pingCounter prometheus.Counter
+	workerCounter prometheus.CounterVec
 }
 
 // "Constructor" for a new Task Handler
@@ -36,7 +36,7 @@ func NewTaskHandler(reg prometheus.Registerer) *TaskHandler {
 		storage: memorystorage.NewInMemoryStorage(),
 		queue:   make(chan task.Task, 3),
 		counter: atomic.Int64{},
-		metric: *newMetrics(reg),
+		metric:  *newMetrics(reg),
 	}
 }
 
@@ -77,7 +77,7 @@ func (h *TaskHandler) StartWorker(WorkerID int) {
 			continue
 		}
 
-		h.metric.pingCounter.Inc()
+		h.metric.workerCounter.WithLabelValues(fmt.Sprintf("%d", WorkerID)).Inc()
 		fmt.Printf("Worker %d working on task %d\n", WorkerID, tsk.ID)
 
 		time.Sleep(1 * time.Second)
@@ -110,11 +110,13 @@ func (h *TaskHandler) GetTask(w http.ResponseWriter, r *http.Request) {
 
 func newMetrics(reg prometheus.Registerer) *metrics {
 	m := &metrics{
-		pingCounter: promauto.With(reg).NewCounter(
+		workerCounter: *promauto.With(reg).NewCounterVec(
 			prometheus.CounterOpts{
-				Name: "ping_request_count",
-				Help: "Number of requests handled.",
-			}),
+				Name: "bee_work_handled",
+				Help: "Number of work handled by a worker (bee)",
+			},
+			[]string{"worker"},
+		),
 	}
 	return m
 }
