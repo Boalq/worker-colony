@@ -23,7 +23,10 @@ pipeline {
             }
         }
         stage('Pytest') {
-            agent { docker { image 'python:3.13-slim' } }
+            agent { docker { 
+                image 'python:3.13-slim' 
+                args '-e HOME=/tmp'    
+            } }
             steps {
                 checkout scm
                 unstash 'go-binary'
