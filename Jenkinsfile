@@ -31,16 +31,14 @@ pipeline {
                 sh 'go test -v -race ./...'
             }
         }
-        stage('Run Pytests') {
-            agent { docker { 
-                image 'python:3.13-slim' 
-                }
-            }
+        stage('Pytest') {
+            agent { docker { image 'python:3.13-slim' } }
             steps {
+                unstash 'go-binary'
                 sh '''
-                    chmod +x ./app
+                    pip install --no-cache-dir pytest requests
                     ./app &
-                    pytest 
+                    python3 -m pytest pytest
                 '''
             }
         }
