@@ -1,0 +1,6 @@
+services:
+  app:
+    build: .
+    image: worker-colony
+    ports: 
+      - 8080:8080

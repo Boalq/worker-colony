@@ -30,6 +30,11 @@ pipeline {
                 sh 'go test -v -race ./...'
             }
         }
+        stage('Testing DockerCompose') {
+            steps {
+                sh 'docker compose up -d'
+            }
+        }
     }
 
     // Post Actions to notify the result of the pipeline
