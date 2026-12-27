@@ -16,7 +16,8 @@ pipeline {
         }
         stage('Build') {
             steps {
-                sh 'go build ./...'
+                sh 'go build -o app ./cmd/server'
+                stash name: 'go-binary', includes: 'app'
             }
         }
         stage('Vet') {
@@ -30,9 +31,17 @@ pipeline {
                 sh 'go test -v -race ./...'
             }
         }
-        stage('Testing DockerCompose') {
+        stage('Run Pytests') {
+            agent { docker { 
+                image 'python:3.13-slim' 
+                }
+            }
             steps {
-                sh 'docker compose up -d'
+                sh '''
+                    chmod +x ./app
+                    ./app &
+                    pytest 
+                '''
             }
         }
     }
