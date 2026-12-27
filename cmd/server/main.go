@@ -31,5 +31,5 @@ func main() {
 	// Checking on the state of the Task
 	mux.HandleFunc("GET /task/{id}", tsk.GetTask)
 	mux.Handle("/metrics", promhttp.HandlerFor(reg, promhttp.HandlerOpts{}))
-	http.ListenAndServe("localhost:8080", mux)
+	http.ListenAndServe(":8080", mux)
 }

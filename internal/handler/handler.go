@@ -62,6 +62,7 @@ func (h *TaskHandler) Tasks(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusAccepted)
 		fmt.Fprintf(w, "task is being processed => ID: %d\n", id)
 	default:
+		h.storage.DeleteTask(t.ID)
 		w.WriteHeader(http.StatusServiceUnavailable)
 		fmt.Fprintf(w, "queue full, try again later\n")
 	}

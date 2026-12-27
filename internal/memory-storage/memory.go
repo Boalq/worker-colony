@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"sync"
+
 	"github.com/Boalq/worker-colony/internal/task"
 )
 
@@ -50,6 +51,13 @@ func (m *InMemoryStorage) GetTask(id int) (task.Task, error) {
 	}
 
 	return task.Task{}, errors.New("Task Not Found")
+}
+
+func (m *InMemoryStorage) DeleteTask(id int) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+
+	delete(m.tasks, id)
 }
 
 // Update a already existing Task
