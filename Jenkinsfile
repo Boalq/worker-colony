@@ -34,7 +34,7 @@ pipeline {
                 checkout scm
                 unstash 'go-binary'
                 sh '''
-                    pip install --no-cache-dir pytest requests
+                    pip install --no-cache-dir -r pytest/requirements.txt
                     ./app &
                     python3 -m pytest pytest
                 '''
