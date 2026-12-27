@@ -1,4 +1,5 @@
-FROM golang:1.27.4-alpine AS base
+# Multi-Stage Docker File for server go binary
+FROM golang:1.27.3-alpine AS base
 WORKDIR /src
 
 COPY go.mod go.sum .

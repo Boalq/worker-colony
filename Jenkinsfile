@@ -1,10 +1,11 @@
 /* Requires the Docker Pipeline plugin */
 // Used bookworm instead of alpine do to some missing packages
-// Full go style testing pipeline in a docker container
+// Go Unit Tests & Build combined with Integration pytests
 pipeline {
     agent none
 
     stages {
+        // Unit Test and Build 
         stage('Go Build & Test') {
             agent {
                 docker {
@@ -22,6 +23,8 @@ pipeline {
                 stash name: 'go-binary', includes: 'app'
             }
         }
+        // Running Pytest tests that, under dir -> ./pytest
+        // In this case a integration Case
         stage('Pytest') {
             agent { docker { 
                 image 'python:3.13-slim' 
