@@ -3,19 +3,19 @@ import requests
 
 url = "http://localhost:8080"
 
-@pytest.fixture(scope="module")
+@pytest.fixture()
 def notfound_end_point():
     resp = requests.post(f"{url}/taskkk")
     yield resp
     resp.close()
 
-@pytest.fixture(scope="module")
+@pytest.fixture()
 def notfound_task_get():
     resp = requests.get(f"{url}/task/99")
     yield resp
     resp.close()
 
-@pytest.fixture(scope="module")
+@pytest.fixture()
 def unallowed_method_task_post():
     resp = requests.get(f"{url}/task")
     yield resp

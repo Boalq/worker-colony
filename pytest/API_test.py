@@ -21,7 +21,6 @@ def get_req_task(post_req_task):
 
 ## Simple API tests
 def test_post_task_empty(post_req_task):
-    print(post_req_task.text[-2])
     assert post_req_task.status_code == 202
     assert "ID:" in post_req_task.text
 
