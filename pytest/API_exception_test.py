@@ -1,5 +1,4 @@
 import pytest
-import requests
 
 @pytest.fixture()
 def notfound_end_point(base_url, req_session):
