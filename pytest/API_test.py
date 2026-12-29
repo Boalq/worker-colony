@@ -1,5 +1,6 @@
 import pytest
 import re
+import json
 
 
 @pytest.fixture(scope="module")
@@ -20,14 +21,18 @@ def get_req_task(post_req_task, base_url, req_session):
     resp.close()
 
 ## Simple API tests
-def test_post_task_empty(post_req_task):
+def test_post_task(post_req_task):
     assert post_req_task["resp"].status_code == 202
     assert "ID:" in post_req_task["resp"].text
 
-def test_get_task(get_req_task):
+def test_get_task(get_req_task, post_req_task):
     assert get_req_task.status_code == 200
-    assert '"ID":' in get_req_task.text
+    
+    data = json.loads(get_req_task.text)
+    assert data["ID"] == post_req_task["ID"]
 
-def test_task_desc(get_req_task):
+def test_check_task_description(get_req_task):
     assert get_req_task.status_code == 200
-    assert "Hello" in get_req_task.text
+
+    data = json.loads(get_req_task.text)
+    assert data["Description"] == "Hello"
