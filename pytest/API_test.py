@@ -1,11 +1,10 @@
 import pytest
 import requests
 
-url = "http://localhost:8080"
 
 @pytest.fixture(scope="module")
-def post_req_task():
-    resp = requests.post(f"{url}/task", data="Hello")
+def post_req_task(base_url, req_session):
+    resp = req_session.post(f"{base_url}/task", data="Hello")
 
     global ID
     ID = resp.text[-2]
@@ -14,8 +13,8 @@ def post_req_task():
     resp.close()
 
 @pytest.fixture(scope="module")
-def get_req_task(post_req_task):
-    resp = requests.get(f"{url}/task/{ID}")
+def get_req_task(post_req_task, base_url, req_session):
+    resp = req_session.get(f"{base_url}/task/{ID}")
     yield resp
     resp.close()
 

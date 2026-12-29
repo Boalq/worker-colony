@@ -1,23 +1,21 @@
 import pytest
 import requests
 
-url = "http://localhost:8080"
-
 @pytest.fixture()
-def notfound_end_point():
-    resp = requests.post(f"{url}/taskkk")
+def notfound_end_point(base_url, req_session):
+    resp = req_session.post(f"{base_url}/taskkk")
     yield resp
     resp.close()
 
 @pytest.fixture()
-def notfound_task_get():
-    resp = requests.get(f"{url}/task/99")
+def notfound_task_get(base_url, req_session):
+    resp = req_session.get(f"{base_url}/task/99")
     yield resp
     resp.close()
 
 @pytest.fixture()
-def unallowed_method_task_post():
-    resp = requests.get(f"{url}/task")
+def unallowed_method_task_post(base_url, req_session):
+    resp = req_session.get(f"{base_url}/task")
     yield resp
     resp.close()
 
