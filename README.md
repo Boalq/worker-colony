@@ -21,9 +21,7 @@ worker-colony/
 │   └── task/                # Domain models & state machine
 │       ├── task.go          # Task struct & transition rules
 │       └── task_test.go     # State machine validation
-├── pytest/                  # Integration tests
-│   ├── integration_test.py  # HTTP integration tests against localhost:8080
-│   └── requirements.txt     # Python test dependencies
+├── pytest/                  # pytest API Tests
 ├── Dockerfile               # Multi-stage production image build
 ├── Jenkinsfile              # CI pipeline (Go + Python stages)
 ├── go.mod
@@ -53,8 +51,6 @@ The server registers Go runtime and process collectors and exposes them on `/met
 The `Jenkinsfile` runs the build and tests using Docker agents:
 - **Go Build & Test** (`golang:1.27-bookworm`): runs `go version`, `go build`, `go vet`, and `go test -v -race ./...`, then stashes the built `app` binary.
 - **Pytest** (`python:3.13-slim`): restores `app`, installs `pytest/requirements.txt`, starts the server, and runs the HTTP integration tests in `pytest/`.
-
-The pipeline uses `agent none` with stage-level Docker agents and requires the Jenkins Docker Pipeline plugin.
 
 ## 🚀 Quick Start
 
