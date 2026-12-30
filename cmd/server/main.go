@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"net/http"
 
 	"github.com/Boalq/worker-colony/internal/handler"
@@ -30,6 +31,11 @@ func main() {
 
 	// Checking on the state of the Task
 	mux.HandleFunc("GET /task/{id}", tsk.GetTask)
+	mux.HandleFunc("GET /health", func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusOK)
+		fmt.Fprintf(w, "libfinale is running.")
+	})
+
 	mux.Handle("/metrics", promhttp.HandlerFor(reg, promhttp.HandlerOpts{}))
 	http.ListenAndServe(":8080", mux)
 }
