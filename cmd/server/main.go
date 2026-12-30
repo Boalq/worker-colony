@@ -33,7 +33,7 @@ func main() {
 	mux.HandleFunc("GET /task/{id}", tsk.GetTask)
 	mux.HandleFunc("GET /health", func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusOK)
-		fmt.Fprintf(w, "libfinale is running.")
+		fmt.Fprintf(w, "ok.")
 	})
 
 	mux.Handle("/metrics", promhttp.HandlerFor(reg, promhttp.HandlerOpts{}))
