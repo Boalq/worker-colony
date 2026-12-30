@@ -36,3 +36,8 @@ def test_check_task_description(get_req_task):
 
     data = json.loads(get_req_task.text)
     assert data["Description"] == "Hello"
+
+## Other foundational Endpoints
+def test_health_enpoint(base_url, req_session):
+    resp = req_session.get(f"{base_url}/health")
+    assert resp.status_code == 200

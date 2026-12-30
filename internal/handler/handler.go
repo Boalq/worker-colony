@@ -97,9 +97,13 @@ func (h *TaskHandler) StartWorker(WorkerID int) {
 func (h *TaskHandler) GetTask(w http.ResponseWriter, r *http.Request) {
 	asked_id := r.PathValue("id")
 	id, err := strconv.Atoi(asked_id)
-	if err != nil || id <= 0 {
+	if err != nil {
 		w.WriteHeader(http.StatusBadRequest)
 		fmt.Fprintf(w, "Error: %s", err)
+		return
+	} else if id <= 0 {
+		w.WriteHeader(http.StatusBadRequest)
+		fmt.Fprintf(w, "Error: invalid task index (%d) -> it must be a positive number", id)
 		return
 	}
 
