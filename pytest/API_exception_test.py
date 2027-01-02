@@ -2,7 +2,7 @@ import pytest
 
 @pytest.mark.parametrize("endpoint, path", [
     pytest.param("taskkk", "", id="task_endpoint_miss"),
-    pytest.param("data", "", id="unkown_root_endpoint"),
+    pytest.param("data", "", id="unknown_root_endpoint"),
     pytest.param("get_all_tasks", "database/", id="unknown_path")
 ])
 def test_notfound_end_point(base_url, req_session, endpoint, path):
@@ -28,7 +28,7 @@ def test_invalid_get_task_id(base_url, req_session, task_id, status_code, expect
     pytest.param("post", "/health", id="health_endpoint"),
     pytest.param("post", "/task/67", id="post_task_endpoint"),
 ])
-def test_unallowed_method_not_allowed(base_url, req_session, method, path):
+def test_method_not_allowed(base_url, req_session, method, path):
     resp = req_session.request(method=method, url=f"{base_url}{path}")
     assert resp.status_code == 405
     assert "method not allowed" in resp.text.lower()

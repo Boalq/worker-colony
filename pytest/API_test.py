@@ -4,7 +4,7 @@ import json
 
 
 @pytest.fixture(scope="module", params=[
-    pytest.param("Hello", id="ASCII_string"), 
+    pytest.param("Hello", id="ascii_string"), 
     pytest.param("", id="empty_string"), 
     pytest.param("hä hallöle", id="umlaut_string"),
     pytest.param('Hello "people" \n ngl', id="escape_char_string")
@@ -43,6 +43,6 @@ def test_check_task_description(get_req_task, post_req_task):
     assert data["Description"] == post_req_task["Payload"]
 
 ## Other foundational Endpoints
-def test_health_enpoint(base_url, req_session):
+def test_health_endpoint(base_url, req_session):
     resp = req_session.get(f"{base_url}/health")
     assert resp.status_code == 200
