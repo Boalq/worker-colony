@@ -1,5 +1,6 @@
 import pytest
 
+# Tests for non existing endpoints
 @pytest.mark.parametrize("endpoint, path", [
     pytest.param("taskkk", "", id="task_endpoint_miss"),
     pytest.param("data", "", id="unknown_root_endpoint"),
@@ -9,7 +10,7 @@ def test_notfound_end_point(base_url, req_session, endpoint, path):
     resp = req_session.post(f"{base_url}/{path}{endpoint}")
     assert resp.status_code == 404
 
-
+# Tests for invalid task id's
 @pytest.mark.parametrize("task_id, status_code, expected_error", [
     pytest.param("abcsd", 400, "invalid", id="non_integer_value"), 
     pytest.param(-1, 400, "invalid", id="negative_value"),
@@ -23,6 +24,7 @@ def test_invalid_get_task_id(base_url, req_session, task_id, status_code, expect
     assert resp.status_code == status_code
     assert expected_error in resp.text.lower()
 
+# Test invalid methods on valid endpoints
 @pytest.mark.parametrize("method, path", [
     pytest.param("get", "/task", id="task_endpoint"),
     pytest.param("post", "/health", id="health_endpoint"),
